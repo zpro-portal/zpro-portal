@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#1a56db">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZPRO">
+<meta name="description" content="ZPRO Employee Portal - Innovate. Accelerate. Pro-Sustain.">
+<title>ZPRO Employee Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+/* ============================================================
+   ZPRO HRMS — Professional Stylesheet v2.0 PRO (Role Management)
+   © 2026 ZPRO Development Team
+============================================================ */
+:root {
+  --primary: #1a56db;
+  --primary-light: #3b82f6;
+  --primary-dark: #1e40af;
+  --primary-gradient: linear-gradient(135deg, #1a56db 0%, #1d4ed8 50%, #1e40af 100%);
+  --accent: #60a5fa;
+  --accent2: #93c5fd;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #06b6d4;
+  --bg: #f0f4ff;
+  --bg2: #e8f0fe;
+  --surface: #ffffff;
+  --surface2: #f8faff;
+  --border: rgba(26,86,219,0.12);
+  --shadow: 0 4px 24px rgba(26,86,219,0.10);
+  --shadow-lg: 0 8px 40px rgba(26,86,219,0.16);
+  --text: #0f172a;
+  --text2: #334155;
+  --text3: #64748b;
+  --text-inv: #ffffff;
+  --sidebar-w: 260px;
+  --header-h: 60px;
+  --nav-h: 68px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="dark"] {
+  --bg: #0a0f1e; --bg2: #0d1526; --surface: #111827; --surface2: #1a2234;
+  --border: rgba(96,165,250,0.14); --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5); --text: #f1f5f9; --text2: #cbd5e1; --text3: #94a3b8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,select,textarea{font-family:inherit}
+a{text-decoration:none;color:inherit;cursor:pointer}
+
+/* ── SPLASH ── */
+.splash-screen{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--primary-gradient);overflow:hidden}
+.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(96,165,250,0.3) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(30,64,175,0.4) 0%,transparent 60%);animation:bgPulse 4s ease-in-out infinite alternate}
+@keyframes bgPulse{from{opacity:.8}to{opacity:1}}
+.splash-particles{position:absolute;inset:0;pointer-events:none}
+.splash-content{position:relative;text-align:center;animation:splashFadeIn 0.8s ease-out}
+@keyframes splashFadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.splash-logo-wrap{position:relative;width:120px;height:120px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center}
+.splash-logo-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,0.3);animation:ringPulse 2s ease-in-out infinite}
+.ring2{animation-delay:1s;inset:-10px}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.1);opacity:.7}}
+.logo-icon{animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.splash-title{font-family:var(--font-display);font-size:3.5rem;font-weight:800;color:white;letter-spacing:4px;text-shadow:0 4px 20px rgba(0,0,0,0.3);animation:splashTitle 1s ease-out 0.3s both}
+@keyframes splashTitle{from{opacity:0;letter-spacing:12px}to{opacity:1;letter-spacing:4px}}
+.splash-sub{color:rgba(255,255,255,0.8);font-size:1rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.splash-tagline{color:rgba(255,255,255,0.9);font-size:1.1rem;font-style:italic;margin:8px 0 24px}
+.splash-loader{width:200px;height:3px;background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden;margin:0 auto 16px}
+.splash-loader-bar{height:100%;background:white;border-radius:2px;animation:loadBar 2.5s ease-out forwards}
+@keyframes loadBar{from{width:0}to{width:100%}}
+.splash-welcome{color:rgba(255,255,255,0.8);font-size:.9rem}
+.splash-footer{position:absolute;bottom:20px;color:rgba(255,255,255,0.5);font-size:.7rem;text-align:center}
+
+/* ── LOGIN ── */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.login-bg{position:absolute;inset:0;background:var(--primary-gradient)}
+.login-orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);animation:orbFloat 8s ease-in-out infinite}
+.orb1{width:400px;height:400px;background:rgba(96,165,250,0.25);top:-100px;right:-100px}
+.orb2{width:300px;height:300px;background:rgba(30,64,175,0.35);bottom:-80px;left:-80px;animation-delay:-3s}
+.orb3{width:200px;height:200px;background:rgba(147,197,253,0.2);top:50%;left:40%;animation-delay:-5s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,30px)}}
+.login-container{position:relative;z-index:1;width:100%;max-width:420px;padding:20px;display:flex;flex-direction:column;align-items:center}
+.login-card{width:100%;padding:36px}
+.glass-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.25);border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.login-logo-icon{width:48px;height:48px;flex-shrink:0}
+.login-brand{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:white;margin:0}
+.login-subtitle{color:rgba(255,255,255,0.7);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;display:block}
+.login-heading{font-size:1.4rem;font-weight:700;color:white;margin-bottom:6px}
+.login-desc{color:rgba(255,255,255,0.7);font-size:.9rem;margin-bottom:20px}
+.login-input-group{margin-bottom:14px;position:relative}
+.login-input-group label{display:block;color:rgba(255,255,255,0.8);font-size:.8rem;font-weight:600;margin-bottom:6px;letter-spacing:.5px}
+.login-field{width:100%;padding:13px 16px 13px 44px;border:2px solid rgba(255,255,255,0.2);border-radius:12px;font-size:.95rem;outline:none;background:rgba(255,255,255,0.12);color:white;transition:all .2s;font-family:var(--font)}
+.login-field::placeholder{color:rgba(255,255,255,0.45)}
+.login-field:focus{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.18)}
+.login-field-icon{position:absolute;left:14px;top:50%;transform:translateY(50%);color:rgba(255,255,255,0.5);font-size:.9rem}
+.btn-login{width:100%;padding:14px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.95);color:#1f2937;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.95rem;font-weight:700;font-family:var(--font);transition:all var(--transition);box-shadow:0 4px 16px rgba(0,0,0,0.2);margin-top:8px}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+.login-divider{text-align:center;color:rgba(255,255,255,0.4);font-size:.75rem;margin:16px 0 10px}
+.login-roles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.role-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);border-radius:20px;padding:3px 10px;font-size:.7rem}
+.login-footer-text{color:rgba(255,255,255,0.4);font-size:.7rem;text-align:center;margin-top:20px}
+
+/* ── APP LAYOUT ── */
+.page{min-height:100vh}
+#main-app{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);z-index:500;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform var(--transition);box-shadow:var(--shadow-lg);overflow-y:auto}
+.sidebar.open{transform:translateX(0)}
+@media(min-width:1024px){.sidebar{transform:translateX(0)}}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:499;display:none}
+.sidebar-overlay.show{display:block}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:20px 16px 16px;border-bottom:1px solid var(--border)}
+.sidebar-logo{display:flex;align-items:center;gap:10px}
+.sidebar-brand{font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--primary);display:block}
+.sidebar-version{font-size:.65rem;color:var(--text3);letter-spacing:1px;display:block}
+.sidebar-close{color:var(--text3);font-size:1.1rem;padding:4px;display:none}
+@media(max-width:1023px){.sidebar-close{display:block}}
+.sidebar-user{padding:16px;display:flex;align-items:center;gap:10px;background:var(--bg2);margin:12px;border-radius:var(--radius-sm)}
+.sidebar-avatar{width:40px;height:40px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;flex-shrink:0}
+.sidebar-username{font-weight:600;font-size:.9rem;color:var(--text)}
+.sidebar-role{font-size:.7rem}
+.sidebar-nav{flex:1;padding:8px 12px}
+.nav-section{font-size:.65rem;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;padding:12px 8px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:var(--text2);font-size:.9rem;font-weight:500;cursor:pointer;transition:all var(--transition);margin-bottom:2px;width:100%}
+.nav-item:hover,.nav-item.active{background:var(--bg2);color:var(--primary)}
+.nav-item.active{background:rgba(26,86,219,0.08);font-weight:600}
+.nav-item i{width:18px;text-align:center;font-size:.95rem}
+.nav-badge{background:var(--danger);color:white;border-radius:10px;padding:1px 7px;font-size:.65rem;font-weight:700;margin-left:auto}
+.sidebar-footer{padding:16px;font-size:.65rem;color:var(--text3);text-align:center;border-top:1px solid var(--border);line-height:1.6}
+
+/* ── HEADER ── */
+.app-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:400;box-shadow:var(--shadow)}
+@media(min-width:1024px){.app-header{left:var(--sidebar-w)}}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-menu-btn{width:36px;height:36px;border-radius:10px;background:var(--bg2);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+@media(min-width:1024px){.header-menu-btn{display:none}}
+.header-logo-mini{display:flex;align-items:center;gap:8px}
+.header-brand{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--primary)}
+.header-right{display:flex;align-items:center;gap:8px}
+.header-clock{font-size:.85rem;font-weight:700;color:var(--text3);background:var(--bg2);padding:5px 12px;border-radius:20px;letter-spacing:.5px}
+.header-icon-btn{width:36px;height:36px;border-radius:10px;background:var(--bg2);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:.95rem;position:relative;transition:all var(--transition)}
+.header-icon-btn:hover{background:var(--primary);color:white}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid var(--surface)}
+.header-profile{width:36px;height:36px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.85rem;cursor:pointer}
+.header-avatar{width:36px;height:36px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.85rem}
+
+/* ── MAIN ── */
+.app-main{flex:1;padding:calc(var(--header-h) + 12px) 14px calc(var(--nav-h) + 10px);max-width:800px;margin:0 auto;width:100%}
+@media(min-width:1024px){.app-main{margin-left:var(--sidebar-w);padding-bottom:32px;max-width:none;padding-right:32px;padding-left:32px}}
+
+/* ── PAGE TITLE ── */
+.app-page{animation:pageIn .25s ease-out}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-header{margin-bottom:20px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.page-title{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--text)}
+.page-subtitle{font-size:.85rem;color:var(--text3);margin-top:3px}
+.page-date{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 14px;font-size:.8rem;font-weight:600;color:var(--text2)}
+.section-title{font-size:.7rem;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin:20px 0 10px;display:flex;align-items:center;justify-content:space-between}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);border:1px solid var(--border);cursor:pointer;transition:all var(--transition)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.stat-green .stat-icon{background:rgba(16,185,129,0.12);color:var(--success)}
+.stat-red .stat-icon{background:rgba(239,68,68,0.12);color:var(--danger)}
+.stat-yellow .stat-icon{background:rgba(245,158,11,0.12);color:var(--warning)}
+.stat-blue .stat-icon{background:rgba(26,86,219,0.1);color:var(--primary)}
+.stat-num{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--text)}
+.stat-label{font-size:.7rem;color:var(--text3);margin-top:2px}
+.stat-trend{margin-left:auto;color:var(--success);font-size:.8rem}
+
+/* ── QUICK ACTIONS ── */
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.qa-btn{border-radius:var(--radius);padding:16px;color:white;font-size:.9rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all var(--transition)}
+.qa-btn:hover{transform:translateY(-2px)}
+.qa-btn i{font-size:1.4rem}
+.qa-checkin{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 16px rgba(16,185,129,0.3)}
+.qa-checkout{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 16px rgba(239,68,68,0.3)}
+.qa-leave{background:var(--primary-gradient);box-shadow:0 4px 16px rgba(26,86,219,0.3)}
+.qa-qr{background:linear-gradient(135deg,#7c3aed,#6d28d9);box-shadow:0 4px 16px rgba(124,58,237,0.3)}
+
+/* ── TODAY STATUS ── */
+.today-status-card{background:var(--surface);border-radius:var(--radius);padding:16px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+.tsc-left{display:flex;align-items:center;gap:12px}
+.tsc-dot{width:12px;height:12px;border-radius:50%;background:var(--text3);animation:dotPulse 2s ease-in-out infinite}
+.tsc-dot.green{background:var(--success)}
+.tsc-dot.red{background:var(--danger)}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.tsc-label{font-size:.75rem;color:var(--text3)}
+.tsc-status{font-weight:600;font-size:.9rem}
+.tsc-times{display:flex;gap:16px}
+.tsc-time{font-size:.85rem;color:var(--text2)}
+.tsc-time i{color:var(--primary);margin-right:4px}
+
+/* ── CHART ── */
+.chart-card{background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+
+/* ── ATTENDANCE LIST ── */
+.attendance-list{display:flex;flex-direction:column;gap:8px}
+.att-item{background:var(--surface);border-radius:var(--radius-sm);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);border:1px solid var(--border);border-left:4px solid transparent}
+.att-item.present{border-left-color:var(--success)}
+.att-item.late{border-left-color:var(--warning)}
+.att-item.absent{border-left-color:var(--danger)}
+.att-date{font-weight:600;font-size:.85rem}
+.att-times{font-size:.8rem;color:var(--text3)}
+.att-status{font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px}
+.status-present{background:rgba(16,185,129,0.12);color:var(--success)}
+.status-late{background:rgba(245,158,11,0.12);color:var(--warning)}
+.status-absent{background:rgba(239,68,68,0.12);color:var(--danger)}
+.status-pending{background:rgba(245,158,11,0.12);color:var(--warning)}
+.status-approved{background:rgba(16,185,129,0.12);color:var(--success)}
+.status-rejected{background:rgba(239,68,68,0.12);color:var(--danger)}
+.status-active{background:rgba(16,185,129,0.12);color:var(--success)}
+.status-inactive{background:rgba(239,68,68,0.12);color:var(--danger)}
+
+/* ── LOCATION/SELFIE/ATTENDANCE PAGE ── */
+.location-card{background:var(--surface);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.location-icon{width:44px;height:44px;background:var(--bg2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--primary);flex-shrink:0}
+.location-title{font-weight:600;font-size:.9rem}
+.location-coords{font-size:.75rem;color:var(--text3);margin-top:2px}
+.location-status{margin-left:auto}
+.loc-spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loc-ok{color:var(--success);font-size:1.2rem}
+.loc-err{color:var(--danger);font-size:1.2rem}
+.selfie-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.selfie-card video,.selfie-card img{width:100%;max-height:180px;object-fit:cover;display:block}
+.selfie-actions{padding:12px;display:flex;gap:10px}
+.btn-selfie{flex:1;padding:10px;border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-size:.85rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--transition)}
+.btn-selfie:hover{background:var(--primary);color:white}
+.btn-capture{background:var(--danger);color:white}
+.att-btn-group{display:flex;gap:12px;margin-bottom:20px}
+.att-checkin-btn,.att-checkout-btn{flex:1;padding:14px;border-radius:var(--radius);font-size:1rem;font-weight:700;color:white;display:flex;align-items:center;justify-content:center;gap:8px;transition:all var(--transition)}
+.att-checkin-btn{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 16px rgba(16,185,129,0.3)}
+.att-checkout-btn{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 16px rgba(239,68,68,0.3)}
+.att-checkin-btn:disabled,.att-checkout-btn:disabled{opacity:.4;pointer-events:none}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.filter-select{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:.75rem;color:var(--text)}
+
+/* ── TABLE ── */
+.data-table-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+.data-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.85rem}
+.data-table thead tr{background:var(--primary-gradient)}
+.data-table th{padding:12px 16px;text-align:left;font-weight:600;color:white;font-size:.8rem;white-space:nowrap}
+.data-table td{padding:10px 16px;border-bottom:1px solid var(--border);color:var(--text2)}
+.data-table tbody tr:hover{background:var(--bg2)}
+.data-table tbody tr:last-child td{border-bottom:none}
+
+/* ── FORM ── */
+.form-card{background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.form-card-title{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form-card-title i{color:var(--primary)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:6px}
+.form-input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-size:.9rem;font-family:var(--font);transition:all var(--transition);outline:none}
+.form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,0.12);background:var(--surface)}
+.form-row{display:flex;gap:12px}
+.form-row .form-group{flex:1}
+
+/* ── BUTTONS ── */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--radius-sm);background:var(--primary-gradient);color:white;font-size:.9rem;font-weight:600;font-family:var(--font);transition:all var(--transition);box-shadow:0 4px 12px rgba(26,86,219,0.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,86,219,0.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--radius-sm);background:var(--bg2);color:var(--text2);font-size:.9rem;font-weight:600;font-family:var(--font);transition:all var(--transition);border:1.5px solid var(--border)}
+.btn-approve{background:rgba(16,185,129,0.1);color:var(--success);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:4px 10px;font-size:.75rem;font-weight:600;cursor:pointer;transition:all var(--transition)}
+.btn-approve:hover{background:var(--success);color:white}
+.btn-reject{background:rgba(239,68,68,0.1);color:var(--danger);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:4px 10px;font-size:.75rem;font-weight:600;cursor:pointer;transition:all var(--transition)}
+.btn-reject:hover{background:var(--danger);color:white}
+.btn-export{background:var(--bg2);border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:8px 16px;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;transition:all var(--transition)}
+.btn-export:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.btn-danger-sm{background:rgba(239,68,68,0.1);color:var(--danger);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:4px 10px;font-size:.75rem;font-weight:600;cursor:pointer;transition:all var(--transition)}
+.btn-danger-sm:hover{background:var(--danger);color:white}
+.w-100{width:100%;justify-content:center}
+.mt-2{margin-top:8px}
+.mt-3{margin-top:16px}
+.mt-auto{margin-top:auto}
+.mb-2{margin-bottom:8px}
+
+/* ── LEAVE LIST ── */
+.leave-list{display:flex;flex-direction:column;gap:10px}
+.leave-item{background:var(--surface);border-radius:var(--radius-sm);padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:4px solid var(--primary)}
+.leave-item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.leave-type{font-weight:700;font-size:.9rem}
+.leave-dates{font-size:.8rem;color:var(--text3);margin-bottom:4px}
+.leave-reason{font-size:.8rem;color:var(--text2)}
+
+/* ── PROFILE ── */
+.profile-hero{background:var(--primary-gradient);border-radius:var(--radius-lg);padding:28px;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.profile-avatar-big{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,0.2);border:3px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.6rem;flex-shrink:0}
+.profile-hero-name{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:white}
+.profile-hero-email{font-size:.8rem;color:rgba(255,255,255,0.75);margin:3px 0}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.pstat-card{background:var(--surface);border-radius:var(--radius-sm);padding:16px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
+.pstat-num{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--primary)}
+.pstat-label{font-size:.7rem;color:var(--text3);margin-top:3px}
+
+/* ── BADGE ── */
+.badge-role{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+.badge-user,.badge-employee{background:rgba(26,86,219,0.1);color:var(--primary)}
+.badge-manager{background:rgba(16,185,129,0.1);color:var(--success)}
+.badge-admin,.badge-it-admin{background:rgba(239,68,68,0.1);color:var(--danger)}
+.badge-distributor{background:rgba(124,58,237,0.1);color:#7c3aed}
+
+/* ── NOTIFS ── */
+.notifs-list{display:flex;flex-direction:column;gap:10px}
+.notif-item{background:var(--surface);border-radius:var(--radius-sm);padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:4px solid var(--primary);cursor:pointer;transition:all var(--transition)}
+.notif-item:hover{transform:translateX(2px)}
+.notif-item.unread{background:rgba(26,86,219,0.04)}
+.notif-title{font-weight:600;font-size:.9rem;color:var(--text)}
+.notif-msg{font-size:.8rem;color:var(--text2);margin:3px 0}
+.notif-time{font-size:.7rem;color:var(--text3)}
+.notif-type-attendance{border-left-color:var(--success)}
+.notif-type-leave{border-left-color:var(--warning)}
+.notif-type-info{border-left-color:var(--primary)}
+
+/* ── ADMIN TOOLS ── */
+.search-input{width:100%;max-width:280px;padding:8px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-size:.85rem;outline:none}
+.search-input:focus{border-color:var(--primary)}
+.export-bar{display:flex;gap:10px;margin-top:12px}
+
+/* ── PERMISSION TOGGLES ── */
+.permission-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.perm-toggle{display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border-radius:10px;padding:10px 14px;border:1px solid var(--border)}
+.perm-label{font-size:.82rem;font-weight:600;color:var(--text2)}
+.toggle-switch{position:relative;width:40px;height:22px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:22px;cursor:pointer;transition:.3s}
+.toggle-slider:before{content:'';position:absolute;width:16px;height:16px;background:white;border-radius:50%;left:3px;top:3px;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.toggle-switch input:checked+.toggle-slider{background:var(--primary)}
+.toggle-switch input:checked+.toggle-slider:before{transform:translateX(18px)}
+
+/* ── USER MANAGEMENT ── */
+.user-card{background:var(--surface);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.user-card-avatar{width:42px;height:42px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;flex-shrink:0}
+.user-card-info{flex:1}
+.user-card-name{font-weight:700;font-size:.9rem;color:var(--text)}
+.user-card-sub{font-size:.75rem;color:var(--text3);margin-top:2px}
+.user-card-actions{display:flex;gap:6px}
+
+/* ── ABOUT ── */
+.about-hero{text-align:center;padding:32px 16px}
+.about-logo{margin:0 auto 16px;width:80px;height:80px;border-radius:20px;box-shadow:0 8px 24px rgba(26,86,219,0.3)}
+.about-brand{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--text)}
+.about-tagline{color:var(--text3);font-style:italic;font-size:1rem;margin:4px 0 12px}
+.about-version{display:inline-block;background:var(--bg2);border:1px solid var(--border);color:var(--primary);border-radius:20px;padding:4px 16px;font-size:.8rem;font-weight:700}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.about-card{background:var(--surface);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);text-align:center}
+.about-icon{font-size:1.8rem;color:var(--primary);margin-bottom:8px}
+.about-card h4{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.about-card p{font-size:.78rem;color:var(--text3);line-height:1.5}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.info-row:last-child{border-bottom:none}
+.info-row span:first-child{color:var(--text3)}
+.info-row span:last-child{font-weight:600;color:var(--text)}
+.info-row a{color:var(--primary);font-weight:600;display:flex;align-items:center;gap:6px}
+.about-footer{text-align:center;font-size:.75rem;color:var(--text3);padding:24px 0 8px}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;z-index:300;box-shadow:0 -4px 20px rgba(0,0,0,0.08)}
+@media(min-width:1024px){.mobile-nav{display:none}}
+.mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;color:var(--text3);font-size:.6rem;font-weight:600;transition:all var(--transition)}
+.mnav-btn i{font-size:1.2rem}
+.mnav-btn.active{color:var(--primary)}
+.mnav-center{flex:none;width:58px;height:58px;border-radius:50%;background:var(--primary-gradient);color:white;margin:0 8px;box-shadow:0 4px 16px rgba(26,86,219,0.4);font-size:1.4rem;gap:0}
+.mnav-center span{display:none}
+.mnav-center i{font-size:1.4rem}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;gap:8px;min-width:300px;max-width:90vw;pointer-events:none}
+@media(min-width:1024px){.toast-container{bottom:20px;left:auto;right:20px;transform:none}}
+.toast{background:var(--surface);border-radius:var(--radius-sm);padding:14px 18px;display:flex;align-items:flex-start;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.15);border:1px solid var(--border);animation:toastIn .35s cubic-bezier(0.34,1.56,0.64,1);pointer-events:all}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast-out{animation:toastOut .3s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px) scale(.95)}}
+.toast-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.toast-success{border-left:4px solid var(--success)}
+.toast-error{border-left:4px solid var(--danger)}
+.toast-info{border-left:4px solid var(--primary)}
+.toast-warning{border-left:4px solid var(--warning)}
+.toast-success .toast-icon{color:var(--success)}
+.toast-error .toast-icon{color:var(--danger)}
+.toast-info .toast-icon{color:var(--primary)}
+.toast-warning .toast-icon{color:var(--warning)}
+.toast-msg{font-size:.85rem;color:var(--text);font-weight:500}
+
+/* ── LOADING ── */
+.loading-overlay{position:fixed;inset:0;background:rgba(10,15,30,0.8);backdrop-filter:blur(4px);z-index:8000;display:flex;align-items:center;justify-content:center}
+.loading-content{text-align:center}
+.loading-spinner{width:48px;height:48px;border:3px solid rgba(255,255,255,0.2);border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+.loading-text{color:white;font-size:.9rem;font-weight:600}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:7000;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:600px){.modal-overlay{align-items:center}}
+.modal-card{background:var(--surface);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:24px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;animation:modalIn .3s cubic-bezier(0.34,1.56,0.64,1)}
+@media(min-width:600px){.modal-card{border-radius:var(--radius-lg)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-header h3{font-family:var(--font-display);font-weight:800;color:var(--text)}
+.modal-close{width:32px;height:32px;border-radius:50%;background:var(--bg2);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+/* ── QR ── */
+.qr-tabs{display:flex;gap:4px;background:var(--bg2);border-radius:10px;padding:4px;margin-bottom:16px}
+.qr-tab{flex:1;padding:8px;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--text3);transition:all var(--transition)}
+.qr-tab.active{background:var(--primary-gradient);color:white}
+.qr-display{display:flex;justify-content:center;padding:20px;background:white;border-radius:12px}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty-state i{font-size:3rem;margin-bottom:12px;opacity:.4;display:block}
+.empty-state p{font-size:.9rem}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── ROLE ACCESS CONTROL ── */
+.rac-card{background:var(--surface);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.rac-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.rac-user-info{display:flex;align-items:center;gap:10px}
+.rac-avatar{width:36px;height:36px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.85rem;flex-shrink:0}
+.rac-name{font-weight:700;font-size:.9rem;color:var(--text)}
+.rac-role{font-size:.7rem;color:var(--text3)}
+.save-perm-btn{background:var(--primary);color:white;border-radius:8px;padding:6px 14px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all var(--transition)}
+.save-perm-btn:hover{background:var(--primary-dark)}
+
+/* ── UTILITY ── */
+.hidden{display:none!important}
+.text-center{text-align:center}
+.gap-2{gap:8px}
+
+/* ── GOOGLE APPS SCRIPT IFRAME MOBILE FIX ── */
+/* GAS wraps app in iframe — force full mobile layout */
+html, body {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100% !important;
+  touch-action: manipulation !important;
+}
+
+/* Force all wide elements to fit screen */
+* {
+  max-width: 100vw;
+  word-break: break-word;
+}
+
+/* Tables scroll horizontally instead of breaking layout */
+.data-table-wrap {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  max-width: 100vw !important;
+}
+
+/* Form rows stack on small screens */
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .quick-actions {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .stat-num {
+    font-size: 1.3rem !important;
+  }
+  .page-title {
+    font-size: 1.4rem !important;
+  }
+  .profile-hero {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  .permission-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pstat-card {
+    padding: 10px !important;
+  }
+  .app-main {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .login-card {
+    padding: 24px 16px !important;
+  }
+  .modal-card {
+    padding: 16px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash-screen" class="splash-screen">
+  <div class="splash-bg"></div>
+  <div class="splash-particles" id="particles"></div>
+  <div class="splash-content">
+    <div class="splash-logo-wrap">
+      <div class="splash-logo-ring"></div>
+      <div class="splash-logo-ring ring2"></div>
+      <div class="logo-icon">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <defs><linearGradient id="lgS" x1="0" y1="0" x2="80" y2="80"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+          <rect width="80" height="80" rx="20" fill="white" fill-opacity=".15"/>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="36" fill="white">Z</text>
+          <circle cx="60" cy="20" r="8" fill="#60a5fa" opacity=".8"/>
+          <circle cx="20" cy="60" r="5" fill="#93c5fd" opacity=".6"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="splash-title">ZPRO</h1>
+    <p class="splash-sub">Employee Portal</p>
+    <p class="splash-tagline">Innovate. Accelerate. Pro-Sustain.</p>
+    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+    <p class="splash-welcome">Welcome to ZPRO Employee Portal</p>
+  </div>
+  <div class="splash-footer">© 2026 ZPRO Employee Portal · Developed By ZPRO Development Team</div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login-page" class="page login-page" style="display:none">
+  <div class="login-bg"></div>
+  <div class="login-orbs">
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  </div>
+  <div class="login-container">
+    <div class="login-card glass-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">
+          <svg width="48" height="48" viewBox="0 0 80 80" fill="none">
+            <rect width="80" height="80" rx="20" fill="url(#lgL)"/>
+            <defs><linearGradient id="lgL" x1="0" y1="0" x2="80" y2="80"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+            <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="36" fill="white">Z</text>
+            <circle cx="60" cy="20" r="8" fill="#93c5fd" opacity=".8"/>
+          </svg>
+        </div>
+        <div><h2 class="login-brand">ZPRO</h2><span class="login-subtitle">Employee Portal</span></div>
+      </div>
+      <h3 class="login-heading">Welcome Back 👋</h3>
+      <p class="login-desc">Apna Login ID aur Password enter karein</p>
+
+      <div class="login-input-group">
+        <label><i class="fa fa-id-badge"></i> Login ID</label>
+        <div style="position:relative">
+          <i class="fa fa-user login-field-icon"></i>
+          <input type="text" id="loginIdInput" class="login-field" placeholder="EMP001 ya admin" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('loginPassInput').focus()">
+        </div>
+      </div>
+      <div class="login-input-group">
+        <label><i class="fa fa-lock"></i> Password</label>
+        <div style="position:relative">
+          <i class="fa fa-lock login-field-icon"></i>
+          <input type="password" id="loginPassInput" class="login-field" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')handleLogin()">
+        </div>
+      </div>
+
+      <button class="btn-login" onclick="handleLogin()">
+        <i class="fa fa-sign-in-alt"></i> Sign In
+      </button>
+
+      <div class="login-divider"><span>ZPRO v2.0 PRO — Secure Login</span></div>
+      <div class="login-roles">
+        <span class="role-badge"><i class="fa fa-shield-halved"></i> Admin</span>
+        <span class="role-badge"><i class="fa fa-user-tie"></i> Manager</span>
+        <span class="role-badge"><i class="fa fa-user"></i> Employee</span>
+      </div>
+    </div>
+    <p class="login-footer-text">© 2026 ZPRO Employee Portal · All Rights Reserved</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" class="page" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+          <rect width="80" height="80" rx="20" fill="url(#lgSB)"/>
+          <defs><linearGradient id="lgSB" x1="0" y1="0" x2="80" y2="80"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="36" fill="white">Z</text>
+        </svg>
+        <div><span class="sidebar-brand">ZPRO</span><span class="sidebar-version">v2.0 PRO</span></div>
+      </div>
+      <button class="sidebar-close" onclick="closeSidebar()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebarAvatar"></div>
+      <div>
+        <div class="sidebar-username" id="sidebarName">Loading...</div>
+        <div class="sidebar-role badge-role" id="sidebarRole">User</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="dynamicNav">
+      <!-- Dynamically built by buildSidebar() -->
+    </nav>
+    <div class="sidebar-footer">Developed By ZPRO Development Team<br>© 2026 All Rights Reserved</div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="header-menu-btn" onclick="openSidebar()"><i class="fa fa-bars"></i></button>
+      <div class="header-logo-mini">
+        <svg width="28" height="28" viewBox="0 0 80 80" fill="none"><rect width="80" height="80" rx="20" fill="url(#lgH)"/><defs><linearGradient id="lgH" x1="0" y1="0" x2="80" y2="80"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="36" fill="white">Z</text></svg>
+        <span class="header-brand">ZPRO</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-clock" id="headerClock">00:00:00</div>
+      <button class="header-icon-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="fa fa-moon" id="darkIcon"></i></button>
+      <button class="header-icon-btn" id="notifBtn" onclick="showPage('notifications')" style="display:none">
+        <i class="fa fa-bell"></i>
+        <span class="notif-dot" id="notifDot" style="display:none"></span>
+      </button>
+      <div class="header-profile" onclick="showPage('profile')">
+        <div class="header-avatar" id="headerAvatar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+  <main class="app-main">
+
+    <!-- DASHBOARD -->
+    <div class="app-page" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle" id="dashGreeting">Good morning!</p>
+        </div>
+        <div class="page-date" id="dashDate"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-green" onclick="tryShowPage('attendance')">
+          <div class="stat-icon"><i class="fa fa-user-check"></i></div>
+          <div class="stat-info"><div class="stat-num" id="statPresent">—</div><div class="stat-label">Present Today</div></div>
+          <div class="stat-trend"><i class="fa fa-arrow-up"></i></div>
+        </div>
+        <div class="stat-card stat-red" onclick="tryShowPage('attendance')">
+          <div class="stat-icon"><i class="fa fa-user-xmark"></i></div>
+          <div class="stat-info"><div class="stat-num" id="statAbsent">—</div><div class="stat-label">Absent Today</div></div>
+        </div>
+        <div class="stat-card stat-yellow" onclick="tryShowPage('leaveManage')">
+          <div class="stat-icon"><i class="fa fa-hourglass-half"></i></div>
+          <div class="stat-info"><div class="stat-num" id="statPendingLeave">—</div><div class="stat-label">Pending Leaves</div></div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-icon"><i class="fa fa-percent"></i></div>
+          <div class="stat-info"><div class="stat-num" id="statAttRate">—%</div><div class="stat-label">Attendance Rate</div></div>
+        </div>
+      </div>
+      <div class="section-title">Quick Actions</div>
+      <div class="quick-actions">
+        <button class="qa-btn qa-checkin" id="checkInBtn" onclick="handleCheckIn()"><i class="fa fa-play-circle"></i><span>Check In</span></button>
+        <button class="qa-btn qa-checkout" id="checkOutBtn" onclick="handleCheckOut()" disabled><i class="fa fa-stop-circle"></i><span>Check Out</span></button>
+        <button class="qa-btn qa-leave" onclick="showPage('leave')"><i class="fa fa-calendar-plus"></i><span>Apply Leave</span></button>
+        <button class="qa-btn qa-qr" onclick="openQRModal()"><i class="fa fa-qrcode"></i><span>QR Scan</span></button>
+      </div>
+      <div class="today-status-card" id="todayStatusCard">
+        <div class="tsc-left">
+          <div class="tsc-dot" id="tscDot"></div>
+          <div><div class="tsc-label">Today's Status</div><div class="tsc-status" id="tscStatus">Not checked in</div></div>
+        </div>
+        <div class="tsc-times">
+          <div class="tsc-time"><i class="fa fa-sign-in-alt"></i> <span id="tscCheckIn">--:--</span></div>
+          <div class="tsc-time"><i class="fa fa-sign-out-alt"></i> <span id="tscCheckOut">--:--</span></div>
+        </div>
+      </div>
+      <div class="section-title">Weekly Overview</div>
+      <div class="chart-card"><canvas id="weeklyChart" height="180"></canvas></div>
+      <div class="section-title">Recent Attendance</div>
+      <div id="recentAttendance" class="attendance-list"></div>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="app-page" id="page-attendance" style="display:none">
+      <div class="page-header">
+        <div><h1 class="page-title">Attendance</h1><p class="page-subtitle">Track your time & location</p></div>
+      </div>
+      <div class="location-card" id="locationCard">
+        <div class="location-icon"><i class="fa fa-map-marker-alt"></i></div>
+        <div class="location-info">
+          <div class="location-title" id="locationTitle">Fetching location...</div>
+          <div class="location-coords" id="locationCoords">--</div>
+        </div>
+        <div class="location-status" id="locationStatus"><div class="loc-spinner"></div></div>
+      </div>
+      <div class="selfie-card" id="selfieCard">
+        <video id="selfieVideo" autoplay playsinline></video>
+        <canvas id="selfieCanvas" style="display:none"></canvas>
+        <div class="selfie-actions">
+          <button class="btn-selfie" onclick="startCamera()"><i class="fa fa-camera"></i> Start Camera</button>
+          <button class="btn-selfie btn-capture" onclick="captureSelfie()" id="captureBtn" style="display:none"><i class="fa fa-circle"></i> Capture</button>
+        </div>
+        <img id="selfiePreview" class="selfie-preview" style="display:none">
+      </div>
+      <div class="att-btn-group">
+        <button class="att-checkin-btn" id="attCheckInBtn" onclick="handleCheckIn()"><i class="fa fa-play-circle"></i> Check In</button>
+        <button class="att-checkout-btn" id="attCheckOutBtn" onclick="handleCheckOut()" disabled><i class="fa fa-stop-circle"></i> Check Out</button>
+      </div>
+      <div class="section-title">Attendance History
+        <div class="filter-row">
+          <select id="attMonth" onchange="loadAttendance()" class="filter-select">
+            <option value="">This Month</option>
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+            <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+            <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+          </select>
+          <select id="attYear" onchange="loadAttendance()" class="filter-select">
+            <option value="2026">2026</option><option value="2025">2025</option>
+          </select>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table"><thead><tr><th>Date</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th></tr></thead>
+        <tbody id="attendanceTbody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- LEAVE -->
+    <div class="app-page" id="page-leave" style="display:none">
+      <div class="page-header"><h1 class="page-title">Leave Management</h1><p class="page-subtitle">Apply and track your leaves</p></div>
+      <div class="form-card">
+        <div class="form-card-title"><i class="fa fa-plus-circle"></i> Apply for Leave</div>
+        <div class="form-group"><label>Leave Type</label>
+          <select id="leaveType" class="form-input">
+            <option value="Annual">Annual Leave</option><option value="Sick">Sick Leave</option>
+            <option value="Personal">Personal Leave</option><option value="Emergency">Emergency Leave</option>
+            <option value="Maternity">Maternity Leave</option><option value="Unpaid">Unpaid Leave</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Start Date</label><input type="date" id="leaveStart" class="form-input"></div>
+          <div class="form-group"><label>End Date</label><input type="date" id="leaveEnd" class="form-input"></div>
+        </div>
+        <div class="form-group"><label>Reason</label><textarea id="leaveReason" class="form-input" rows="3" placeholder="Describe your reason..."></textarea></div>
+        <button class="btn-primary" onclick="submitLeave()"><i class="fa fa-paper-plane"></i> Submit Request</button>
+      </div>
+      <div class="section-title">Leave History</div>
+      <div class="leave-list" id="leaveList"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="app-page" id="page-profile" style="display:none">
+      <div class="page-header"><h1 class="page-title">My Profile</h1></div>
+      <div class="profile-hero">
+        <div class="profile-avatar-big" id="profileAvatarBig"></div>
+        <div class="profile-hero-info">
+          <div class="profile-hero-name" id="profileName">—</div>
+          <div class="profile-hero-email" id="profileEmail">—</div>
+          <div style="margin-top:4px" id="profileLoginId" style="font-size:.75rem;color:rgba(255,255,255,0.7)"></div>
+          <div class="profile-hero-role" id="profileRoleBadge"></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title"><i class="fa fa-edit"></i> Edit Profile</div>
+        <div class="form-group"><label>Full Name</label><input type="text" id="editName" class="form-input"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="editPhone" class="form-input"></div>
+        <div class="form-group"><label>Department</label>
+          <select id="editDept" class="form-input">
+            <option>IT</option><option>HR</option><option>Finance</option><option>Operations</option><option>Sales</option><option>Marketing</option><option>General</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="updateProfile()"><i class="fa fa-save"></i> Save Profile</button>
+      </div>
+      <div class="profile-stats-grid">
+        <div class="pstat-card"><div class="pstat-num" id="pstatPresent">0</div><div class="pstat-label">Present Days</div></div>
+        <div class="pstat-card"><div class="pstat-num" id="pstatLeaves">0</div><div class="pstat-label">Leaves Taken</div></div>
+        <div class="pstat-card"><div class="pstat-num" id="pstatHours">0h</div><div class="pstat-label">Total Hours</div></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="app-page" id="page-notifications" style="display:none">
+      <div class="page-header"><h1 class="page-title">Notifications</h1></div>
+      <div id="notificationsList" class="notifs-list"></div>
+    </div>
+
+    <!-- EMPLOYEES (Admin) -->
+    <div class="app-page" id="page-employees" style="display:none">
+      <div class="page-header">
+        <h1 class="page-title">Employees</h1>
+        <input type="text" class="search-input" placeholder="Search employees..." oninput="filterEmployees(this.value)">
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Login ID</th><th>Dept</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="employeesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LEAVE MANAGE (Admin) -->
+    <div class="app-page" id="page-leaveManage" style="display:none">
+      <div class="page-header"><h1 class="page-title">Leave Requests</h1></div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="leaveManageTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="app-page" id="page-reports" style="display:none">
+      <div class="page-header"><h1 class="page-title">Reports & Analytics</h1></div>
+      <div class="form-row">
+        <div class="form-group"><label>Month</label>
+          <select id="reportMonth" class="form-input">
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+            <option value="4">April</option><option value="5" selected>May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+            <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Year</label>
+          <select id="reportYear" class="form-input"><option value="2026" selected>2026</option><option value="2025">2025</option></select>
+        </div>
+      </div>
+      <button class="btn-primary mb-2" onclick="loadReport()"><i class="fa fa-chart-bar"></i> Generate Report</button>
+      <div class="export-bar">
+        <button class="btn-export" onclick="exportExcel()"><i class="fa fa-file-excel"></i> Export CSV</button>
+        <button class="btn-export" onclick="exportPDF()"><i class="fa fa-file-pdf"></i> Export PDF</button>
+      </div>
+      <div class="chart-card mt-3"><canvas id="reportChart" height="180"></canvas></div>
+      <div class="data-table-wrap mt-3">
+        <table class="data-table">
+          <thead><tr><th>Employee</th><th>Department</th><th>Present</th><th>Late</th><th>Hours</th></tr></thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS (Admin) -->
+    <div class="app-page" id="page-settings" style="display:none">
+      <div class="page-header"><h1 class="page-title">Settings</h1></div>
+      <div class="form-card">
+        <div class="form-card-title"><i class="fa fa-building"></i> Office Settings</div>
+        <div class="form-group"><label>Office Name</label><input type="text" id="setOfficeName" class="form-input" placeholder="ZPRO HQ"></div>
+        <div class="form-group"><label>Check-In Time</label><input type="time" id="setCheckInTime" class="form-input"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Latitude</label><input type="text" id="setLat" class="form-input" placeholder="33.7294"></div>
+          <div class="form-group"><label>Longitude</label><input type="text" id="setLng" class="form-input" placeholder="72.4358"></div>
+        </div>
+        <div class="form-group"><label>Radius (meters)</label><input type="number" id="setRadius" class="form-input" placeholder="200"></div>
+        <button class="btn-primary" onclick="saveSettings()"><i class="fa fa-save"></i> Save Settings</button>
+      </div>
+    </div>
+
+    <!-- LOGS (Admin) -->
+    <div class="app-page" id="page-logs" style="display:none">
+      <div class="page-header"><h1 class="page-title">Activity Logs</h1></div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody id="logsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USER MANAGEMENT (Admin) -->
+    <div class="app-page" id="page-userManagement" style="display:none">
+      <div class="page-header">
+        <h1 class="page-title">User Management</h1>
+        <button class="btn-primary" onclick="openCreateUserModal()"><i class="fa fa-plus"></i> Create User</button>
+      </div>
+      <div id="userManagementList"></div>
+    </div>
+
+    <!-- ROLE ACCESS CONTROL (Admin) -->
+    <div class="app-page" id="page-roleControl" style="display:none">
+      <div class="page-header">
+        <h1 class="page-title">Role Access Control</h1>
+        <p class="page-subtitle">Manager permissions manage karein</p>
+      </div>
+      <div id="racManagerList">
+        <div class="empty-state"><i class="fa fa-users-gear"></i><p>Koi Manager nahi mila</p></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="app-page" id="page-about" style="display:none">
+      <div class="page-header"><h1 class="page-title">About ZPRO</h1></div>
+      <div class="about-hero">
+        <div class="about-logo">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect width="80" height="80" rx="20" fill="url(#lgAb)"/>
+            <defs><linearGradient id="lgAb" x1="0" y1="0" x2="80" y2="80"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+            <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="36" fill="white">Z</text>
+            <circle cx="60" cy="20" r="8" fill="#93c5fd" opacity=".8"/>
+          </svg>
+        </div>
+        <h2 class="about-brand">ZPRO Employee Portal</h2>
+        <p class="about-tagline">Innovate. Accelerate. Pro-Sustain.</p>
+        <div class="about-version">Version 2.0 PRO</div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card"><i class="fa fa-shield-alt about-icon"></i><h4>Role-Based Access</h4><p>Admin-controlled permissions for secure multi-role operations.</p></div>
+        <div class="about-card"><i class="fa fa-mobile-alt about-icon"></i><h4>Mobile First</h4><p>Fully responsive PWA design optimized for mobile devices.</p></div>
+        <div class="about-card"><i class="fa fa-cloud about-icon"></i><h4>Google Cloud</h4><p>Powered by Google Apps Script & Sheets for reliable infrastructure.</p></div>
+        <div class="about-card"><i class="fa fa-lock about-icon"></i><h4>Secure Login</h4><p>Login ID + Password based secure authentication system.</p></div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title"><i class="fa fa-code"></i> Developer Information</div>
+        <div class="info-row"><span>Developer</span><span>ZPRO Development Team</span></div>
+        <div class="info-row"><span>Version</span><span>2.0 PRO</span></div>
+        <div class="info-row"><span>Platform</span><span>Google Apps Script</span></div>
+        <div class="info-row"><span>Release</span><span>2026</span></div>
+        <div class="info-row"><a href="mailto:support@zpro.com"><i class="fa fa-envelope"></i> support@zpro.com</a><span>Support Email</span></div>
+      </div>
+      <div class="about-footer">© 2026 ZPRO Employee Portal · Developed By ZPRO Development Team · All Rights Reserved</div>
+    </div>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mnav-btn active" onclick="showPage('dashboard')" id="mnav-dashboard"><i class="fa fa-gauge-high"></i><span>Dashboard</span></button>
+    <button class="mnav-btn" onclick="showPage('attendance')" id="mnav-attendance"><i class="fa fa-clock"></i><span>Attendance</span></button>
+    <button class="mnav-btn mnav-center" onclick="handleCheckIn()" id="mnav-checkin"><i class="fa fa-play-circle"></i></button>
+    <button class="mnav-btn" onclick="showPage('leave')" id="mnav-leave"><i class="fa fa-calendar"></i><span>Leave</span></button>
+    <button class="mnav-btn" onclick="showPage('profile')" id="mnav-profile"><i class="fa fa-user"></i><span>Profile</span></button>
+  </nav>
+
+</div><!-- /main-app -->
+
+<!-- TOAST -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- LOADING -->
+<div id="loadingOverlay" class="loading-overlay" style="display:none">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">Loading...</div>
+  </div>
+</div>
+
+<!-- QR MODAL -->
+<div id="qrModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header"><h3>QR Attendance</h3><button onclick="closeQRModal()" class="modal-close"><i class="fa fa-times"></i></button></div>
+    <div class="qr-tabs">
+      <button class="qr-tab active" onclick="switchQRTab('scan',this)">Scan QR</button>
+      <button class="qr-tab" onclick="switchQRTab('generate',this)">Generate QR</button>
+    </div>
+    <div id="qrScanTab">
+      <video id="qrVideo" style="width:100%;border-radius:12px;max-height:300px"></video>
+      <button class="btn-primary mt-2 w-100" onclick="startQRScan()"><i class="fa fa-qrcode"></i> Start Scan</button>
+    </div>
+    <div id="qrGenerateTab" style="display:none">
+      <div id="qrCodeDisplay" class="qr-display"></div>
+      <button class="btn-primary mt-2 w-100" onclick="generateQR()"><i class="fa fa-refresh"></i> Generate QR Code</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header"><h3 id="confirmTitle">Confirm</h3></div>
+    <p id="confirmMsg" style="color:var(--text2);font-size:.9rem"></p>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+      <button class="btn-primary" id="confirmOkBtn" onclick="confirmAction()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE USER MODAL -->
+<div id="createUserModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header"><h3><i class="fa fa-user-plus"></i> Create New User</h3><button onclick="document.getElementById('createUserModal').style.display='none'" class="modal-close"><i class="fa fa-times"></i></button></div>
+    <div class="form-group"><label>Employee ID <span style="color:var(--text3);font-size:.75rem">(Auto-generated)</span></label><input type="text" id="cuEmpId" class="form-input" readonly placeholder="Will be auto-generated"></div>
+    <div class="form-group"><label>Full Name</label><input type="text" id="cuName" class="form-input" placeholder="Muhammad Ali"></div>
+    <div class="form-group"><label>Login ID</label><input type="text" id="cuLoginId" class="form-input" placeholder="mali001" oninput="this.value=this.value.toLowerCase().replace(/\s/g,'')"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="cuPassword" class="form-input" placeholder="Min 6 characters"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="cuEmail" class="form-input" placeholder="ali@company.com"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Role</label>
+        <select id="cuRole" class="form-input">
+          <option value="Employee">Employee</option>
+          <option value="Manager">Manager</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Department</label>
+        <select id="cuDept" class="form-input">
+          <option>IT</option><option>HR</option><option>Finance</option><option>Operations</option><option>Sales</option><option>Marketing</option><option>General</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Status</label>
+      <select id="cuStatus" class="form-input"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="document.getElementById('createUserModal').style.display='none'">Cancel</button>
+      <button class="btn-primary" onclick="createUser()"><i class="fa fa-save"></i> Create User</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ZPRO HRMS — JavaScript v2.0 PRO
+   Role Management + Secure Login
+   © 2026 ZPRO Development Team
+============================================================ */
+
+// ── PERMISSIONS DEFINITION ─────────────────────────────────
+const PERMISSIONS = {
+  dashboard: { label: 'Dashboard Access', icon: 'fa-gauge-high' },
+  attendance: { label: 'Attendance Access', icon: 'fa-clock' },
+  leave: { label: 'Leave Apply', icon: 'fa-calendar-days' },
+  profile: { label: 'My Profile', icon: 'fa-user' },
+  notifications: { label: 'Notifications', icon: 'fa-bell' },
+  employees: { label: 'View Employees', icon: 'fa-users' },
+  leaveManage: { label: 'Approve Leave', icon: 'fa-file-alt' },
+  reports: { label: 'Reports Access', icon: 'fa-chart-bar' },
+  settings: { label: 'Settings Access', icon: 'fa-cog' },
+  logs: { label: 'Activity Logs', icon: 'fa-list' },
+  userManagement: { label: 'User Management', icon: 'fa-users-gear' },
+  roleControl: { label: 'Role Access Control', icon: 'fa-shield-halved' },
+  exportData: { label: 'Export Data', icon: 'fa-file-export' },
+  editEmployees: { label: 'Edit Employees', icon: 'fa-user-pen' }
+};
+
+const ADMIN_PERMISSIONS = Object.keys(PERMISSIONS); // Admin gets all
+const EMPLOYEE_PERMISSIONS = ['dashboard','attendance','leave','profile','notifications'];
+
+// ── APP STATE ───────────────────────────────────────────────
+const App = {
+  user: null,
+  currentPage: 'dashboard',
+  settings: {},
+  geo: null,
+  selfieDataUrl: null,
+  cameraStream: null,
+  weeklyChart: null,
+  reportChart: null,
+  confirmCallback: null,
+  employees: [],
+  allLeaves: [],
+  userPermissions: []
+};
+
+// ── INIT ────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  createParticles();
+  startClock();
+  const savedTheme = localStorage.getItem('zpro-theme');
+  if (savedTheme) { document.documentElement.dataset.theme = savedTheme; const icon = document.getElementById('darkIcon'); if (icon) icon.className = savedTheme === 'dark' ? 'fa fa-sun' : 'fa fa-moon'; }
+  setTimeout(initApp, 3000);
+});
+
+function initApp() {
+  hideSplash();
+  document.getElementById('login-page').style.display = '';
+  // Auto-fill employee ID in create user modal
+  document.getElementById('cuEmpId').value = generateEmpId();
+}
+
+function hideSplash() {
+  const splash = document.getElementById('splash-screen');
+  splash.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  splash.style.opacity = '0';
+  splash.style.transform = 'scale(1.03)';
+  setTimeout(() => splash.style.display = 'none', 700);
+}
+
+// ── LOGIN ────────────────────────────────────────────────────
+function handleLogin() {
+  const loginId = document.getElementById('loginIdInput')?.value?.trim();
+  const password = document.getElementById('loginPassInput')?.value;
+
+  if (!loginId) { showToast('Login ID enter karein', 'error'); return; }
+  if (!password) { showToast('Password enter karein', 'error'); return; }
+
+  showLoading('Authenticating...');
+  callServer('loginUser', { loginId: loginId, password: password }, (res) => {
+    hideLoading();
+    if (res?.success) {
+      App.user = res.user;
+      App.userPermissions = resolvePermissions(res.user);
+      document.getElementById('login-page').style.display = 'none';
+      showMainApp();
+    } else {
+      showToast(res?.message || 'Invalid Login ID ya Password', 'error');
+    }
+  }, (err) => {
+    hideLoading();
+    showToast('Server error: ' + (err.message || 'Unknown'), 'error');
+  });
+}
+
+function resolvePermissions(user) {
+  if (user.role === 'Admin') return ADMIN_PERMISSIONS;
+  if (user.role === 'Employee') return EMPLOYEE_PERMISSIONS;
+  // Manager — from permissions field
+  if (user.role === 'Manager') {
+    try {
+      const perms = typeof user.permissions === 'string' ? JSON.parse(user.permissions || '[]') : (user.permissions || []);
+      return [...EMPLOYEE_PERMISSIONS, ...perms];
+    } catch { return EMPLOYEE_PERMISSIONS; }
+  }
+  return EMPLOYEE_PERMISSIONS;
+}
+
+function hasPermission(page) {
+  return App.userPermissions.includes(page);
+}
+
+function showMainApp() {
+  document.getElementById('main-app').style.display = '';
+  setupUser();
+  buildSidebar();
+  buildMobileNav();
+  loadDashboard();
+  if (hasPermission('notifications')) loadNotifications();
+  startAttendanceRefresh();
+  callServer('getSettings', { loginId: App.user ? String(App.user.loginId) : '' }, function(res){ if (res) App.settings = res; });
+}
+
+function setupUser() {
+  const u = App.user;
+  if (!u) return;
+  const initials = (u.name || u.loginId || u.email || 'U').substring(0, 2).toUpperCase();
+  ['sidebarAvatar','headerAvatar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = initials;
+  });
+  document.getElementById('sidebarName').textContent = u.name || u.loginId;
+  const roleEl = document.getElementById('sidebarRole');
+  if (roleEl) { roleEl.textContent = u.role; roleEl.className = `sidebar-role badge-role badge-${u.role.toLowerCase().replace(' ','-')}`; }
+  const notifBtn = document.getElementById('notifBtn');
+  if (notifBtn) notifBtn.style.display = hasPermission('notifications') ? '' : 'none';
+  setDashboardGreeting();
+}
+
+// ── SIDEBAR BUILDER ──────────────────────────────────────────
+function buildSidebar() {
+  const nav = document.getElementById('dynamicNav');
+  if (!nav) return;
+
+  const allNavItems = [
+    { section: 'MAIN MENU', items: [
+      { page: 'dashboard', icon: 'fa-gauge-high', label: 'Dashboard', perm: 'dashboard' },
+      { page: 'attendance', icon: 'fa-clock', label: 'Attendance', perm: 'attendance' },
+      { page: 'leave', icon: 'fa-calendar-days', label: 'Leave', perm: 'leave' },
+      { page: 'profile', icon: 'fa-user', label: 'My Profile', perm: 'profile' },
+      { page: 'notifications', icon: 'fa-bell', label: 'Notifications', perm: 'notifications', badge: true },
+    ]},
+    { section: 'ADMIN TOOLS', adminOnly: true, items: [
+      { page: 'employees', icon: 'fa-users', label: 'Employees', perm: 'employees' },
+      { page: 'leaveManage', icon: 'fa-file-alt', label: 'Leave Manage', perm: 'leaveManage' },
+      { page: 'reports', icon: 'fa-chart-bar', label: 'Reports', perm: 'reports' },
+      { page: 'userManagement', icon: 'fa-users-gear', label: 'User Management', perm: 'userManagement' },
+      { page: 'roleControl', icon: 'fa-shield-halved', label: 'Role Access Control', perm: 'roleControl' },
+      { page: 'settings', icon: 'fa-cog', label: 'Settings', perm: 'settings' },
+      { page: 'logs', icon: 'fa-list', label: 'Logs', perm: 'logs' },
+    ]},
+    { section: 'SUPPORT', items: [
+      { page: 'about', icon: 'fa-info-circle', label: 'About ZPRO', perm: null },
+    ]}
+  ];
+
+  let html = '';
+  for (const group of allNavItems) {
+    const visibleItems = group.items.filter(i => i.perm === null || hasPermission(i.perm));
+    if (!visibleItems.length) continue;
+    html += `<div class="nav-section">${group.section}</div>`;
+    for (const item of visibleItems) {
+      const badge = item.badge ? `<span class="nav-badge" id="notifCount" style="display:none">0</span>` : '';
+      html += `<a class="nav-item" id="nav-${item.page}" onclick="showPage('${item.page}')"><i class="fa ${item.icon}"></i> ${item.label}${badge}</a>`;
+    }
+  }
+  html += `<a class="nav-item" onclick="handleLogout()"><i class="fa fa-sign-out-alt"></i> Logout</a>`;
+  nav.innerHTML = html;
+}
+
+function buildMobileNav() {
+  // Mobile nav is always same 5 tabs (standard tabs)
+  // Already in HTML — just update visibility based on permissions
+}
+
+// ── PAGE NAVIGATION ──────────────────────────────────────────
+function showPage(page) {
+  // Security: check permission
+  const permMap = { employees:'employees', leaveManage:'leaveManage', reports:'reports', settings:'settings', logs:'logs', userManagement:'userManagement', roleControl:'roleControl' };
+  if (permMap[page] && !hasPermission(permMap[page])) {
+    showToast('Access denied: Aapke paas is page ka permission nahi hai', 'error');
+    return;
+  }
+  document.querySelectorAll('.app-page').forEach(p => p.style.display = 'none');
+  const el = document.getElementById('page-' + page);
+  if (el) { el.style.display = ''; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  const navItem = document.getElementById('nav-' + page);
+  if (navItem) navItem.classList.add('active');
+  document.querySelectorAll('.mnav-btn').forEach(b => b.classList.remove('active'));
+  const mNavBtn = document.getElementById('mnav-' + page);
+  if (mNavBtn) mNavBtn.classList.add('active');
+  App.currentPage = page;
+  closeSidebar();
+  const loaders = {
+    dashboard: loadDashboard,
+    attendance: loadAttendancePage,
+    leave: loadLeaves,
+    profile: loadProfile,
+    notifications: loadNotifications,
+    employees: loadEmployees,
+    leaveManage: loadLeaveManage,
+    reports: loadReport,
+    settings: loadSettings,
+    logs: loadLogs,
+    userManagement: loadUserManagement,
+    roleControl: loadRoleControl,
+    about: () => {}
+  };
+  loaders[page] && loaders[page]();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function tryShowPage(page) {
+  if (hasPermission(page)) showPage(page);
+}
+
+// ── SERVER CALLS ─────────────────────────────────────────────
+// ✅ APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN:
+// Step 1: Google Sheets → Extensions → Apps Script → Code.gs paste karein
+// Step 2: Deploy → New Deployment → Web App → Execute as Me → Anyone can access
+// Step 3: Deployed URL neeche paste karein (https://script.google.com/macros/s/...)
+const GAS_URL = ''; // 👈 YAHAN APNA GAS URL PASTE KAREIN
+
+function callServer(fn, params, cb, errCb) {
+  // 1) GAS_URL set hai aur google object nahi hai → fetch se call karein
+  if (GAS_URL && GAS_URL.trim() !== '') {
+    var safeParams = params ? JSON.parse(JSON.stringify(params)) : {};
+    var payload = { action: fn, params: safeParams };
+    fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){ cb && cb(data); })
+    .catch(function(e){
+      var msg = e.message || 'Network error';
+      if (errCb) errCb(e);
+      else showToast('Server error: ' + msg, 'error');
+    });
+    return;
+  }
+  // 2) GAS ke andar deploy hua hai → google.script.run use karein
+  if (typeof google !== 'undefined' && google.script) {
+    var safeParams2 = params ? JSON.parse(JSON.stringify(params)) : {};
+    google.script.run
+      .withSuccessHandler(cb || function(){})
+      .withFailureHandler(errCb || function(e){ showToast('Server error: ' + e.message, 'error'); })
+      [fn](safeParams2);
+    return;
+  }
+  // 3) Koi backend nahi → Demo/Mock data use karein
+  cb && cb(getMockData(fn, params));
+}
+
+function getMockData(fn, params) {
+  // Demo users with loginId+password auth
+  const mockUsers = [
+    { id: 'EMP001', loginId: 'admin', password: 'admin123', email: 'admin@zpro.com', name: 'Admin User', role: 'Admin', department: 'IT', phone: '0300-0000001', joinDate: '2024-01-01', status: 'Active', permissions: JSON.stringify(ADMIN_PERMISSIONS) },
+    { id: 'EMP002', loginId: 'manager1', password: 'manager123', email: 'mgr@zpro.com', name: 'Ali Manager', role: 'Manager', department: 'HR', phone: '0300-0000002', joinDate: '2024-02-01', status: 'Active', permissions: JSON.stringify(['employees','leaveManage','reports','exportData']) },
+    { id: 'EMP003', loginId: 'emp001', password: 'emp123', email: 'emp@zpro.com', name: 'Ahmad Employee', role: 'Employee', department: 'IT', phone: '0300-0000003', joinDate: '2024-03-01', status: 'Active', permissions: '[]' }
+  ];
+
+  if (fn === 'loginUser') {
+    const u = mockUsers.find(u => u.loginId === params.loginId && u.password === params.password);
+    if (u) return { success: true, user: u };
+    return { success: false, message: 'Invalid Login ID ya Password. Demo: admin/admin123, emp001/emp123' };
+  }
+
+  const mocks = {
+    getDashboardStats: { success: true, stats: { present: 42, absent: 8, late: 3, pendingLeaves: 5, totalEmployees: 50, attendanceRate: 87 } },
+    getTodayAttendanceStatus: { success: true, checkedIn: false, checkedOut: false },
+    getMyAttendance: { success: true, records: [{ id: 'A1', date: '2026-05-08', checkIn: '08:55:00', checkOut: '17:30:00', hours: '8.58', status: 'Present', location: 'Office' }, { id: 'A2', date: '2026-05-07', checkIn: '09:15:00', checkOut: '17:00:00', hours: '7.75', status: 'Late', location: 'Office' }] },
+    getWeeklyReport: { success: true, weekData: [{ day: 'Mon', present: 40, absent: 8, late: 2 }, { day: 'Tue', present: 44, absent: 5, late: 1 }, { day: 'Wed', present: 38, absent: 10, late: 2 }, { day: 'Thu', present: 42, absent: 7, late: 1 }, { day: 'Fri', present: 35, absent: 12, late: 3 }, { day: 'Sat', present: 20, absent: 28, late: 2 }, { day: 'Sun', present: 5, absent: 43, late: 2 }] },
+    getMyLeaves: { success: true, leaves: [{ id: 'L1', type: 'Annual', startDate: '2026-05-01', endDate: '2026-05-02', days: 2, reason: 'Family event', status: 'Approved', approvedBy: 'admin@zpro.com' }] },
+    getNotifications: { success: true, notifications: [{ id: 'N1', title: 'Welcome to ZPRO v2.0', message: 'Role-based access control activated. Admin-only login system enabled.', type: 'info', read: false, time: new Date().toISOString() }] },
+    getAllEmployees: { success: true, employees: mockUsers.map(u => ({ id: u.id, loginId: u.loginId, email: u.email, name: u.name, role: u.role, department: u.department, status: u.status })) },
+    getAllLeaves: { success: true, leaves: [{ id: 'L1', email: 'emp@zpro.com', type: 'Annual', startDate: '2026-05-10', endDate: '2026-05-11', days: 2, reason: 'Vacation', status: 'Pending' }] },
+    getAttendanceReport: { success: true, report: [{ name: 'Admin User', email: 'admin@zpro.com', department: 'IT', present: 20, late: 1, totalHours: '163.5' }, { name: 'Ahmad Employee', email: 'emp@zpro.com', department: 'IT', present: 18, late: 3, totalHours: '145.0' }] },
+    checkIn: { success: true, message: 'Check-in recorded at ' + new Date().toTimeString().split(' ')[0], time: new Date().toTimeString().split(' ')[0], status: 'Present' },
+    checkOut: { success: true, message: 'Check-out recorded successfully', time: new Date().toTimeString().split(' ')[0], hours: '8.5' },
+    submitLeave: { success: true, message: 'Leave request submitted successfully' },
+    getSettings: { officeLat: '33.7294', officeLng: '72.4358', officeRadius: '200', checkInTime: '09:00:00', officeName: 'ZPRO HQ' },
+    getLogs: { success: true, logs: [{ id: 'L1', email: 'admin@zpro.com', action: 'LOGIN', details: 'Admin logged in via Login ID', time: new Date().toISOString() }, { id: 'L2', email: 'emp@zpro.com', action: 'CHECK_IN', details: 'Employee checked in at 08:55', time: new Date(Date.now()-3600000).toISOString() }] },
+    updateProfile: { success: true, message: 'Profile updated successfully' },
+    updateSettings: { success: true },
+    manageLeave: { success: true, message: 'Leave action completed' },
+    generateQRToken: { success: true, token: 'ZPRO_QR_' + Date.now(), expiresIn: 300 },
+    createUser: { success: true, message: 'User created successfully' },
+    updateUserPermissions: { success: true, message: 'Permissions updated' },
+    getManagers: { success: true, managers: [{ id: 'EMP002', name: 'Ali Manager', loginId: 'manager1', department: 'HR', permissions: JSON.stringify(['employees','leaveManage','reports','exportData']) }] }
+  };
+  return mocks[fn] || { success: true };
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────
+function loadDashboard() {
+  setDashboardGreeting();
+  callServer('getDashboardStats', { loginId: App.user ? String(App.user.loginId) : '' }, (res) => {
+    if (!res?.success) return;
+    const s = res.stats;
+    setText('statPresent', s.present);
+    setText('statAbsent', s.absent);
+    setText('statPendingLeave', s.pendingLeaves);
+    setText('statAttRate', s.attendanceRate + '%');
+  });
+  callServer('getTodayAttendanceStatus', { loginId: App.user ? String(App.user.loginId) : '' }, updateAttendanceUI);
+  callServer('getWeeklyReport', { loginId: App.user ? String(App.user.loginId) : '' }, (res) => { if (res?.success) renderWeeklyChart(res.weekData); });
+  callServer('getMyAttendance', { loginId: App.user ? String(App.user.loginId) : '' }, (res) => { if (res?.success) renderRecentAttendance(res.records.slice(0, 5)); });
+}
+
+function setDashboardGreeting() {
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const el = document.getElementById('dashGreeting');
+  if (el) el.textContent = `${greet}, ${(App.user?.name || 'there').split(' ')[0]}! 👋`;
+  const dateEl = document.getElementById('dashDate');
+  if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function updateAttendanceUI(res) {
+  if (!res?.success) return;
+  const dot = document.getElementById('tscDot');
+  const status = document.getElementById('tscStatus');
+  const ciEl = document.getElementById('tscCheckIn');
+  const coEl = document.getElementById('tscCheckOut');
+  const ciBtn = document.getElementById('checkInBtn');
+  const coBtn = document.getElementById('checkOutBtn');
+  const attCI = document.getElementById('attCheckInBtn');
+  const attCO = document.getElementById('attCheckOutBtn');
+  if (res.checkedIn && !res.checkedOut) {
+    dot && dot.classList.add('green');
+    if (status) status.textContent = res.status || 'Checked In';
+    if (ciEl) ciEl.textContent = formatTime(res.checkIn);
+    if (coEl) coEl.textContent = '--:--';
+    if (ciBtn) ciBtn.disabled = true;
+    if (coBtn) coBtn.disabled = false;
+    if (attCI) attCI.disabled = true;
+    if (attCO) attCO.disabled = false;
+    const mci = document.getElementById('mnav-checkin');
+    if (mci) { mci.style.background = 'linear-gradient(135deg,#ef4444,#dc2626)'; mci.querySelector('i').className = 'fa fa-stop-circle'; mci.onclick = handleCheckOut; }
+  } else if (res.checkedIn && res.checkedOut) {
+    dot && dot.classList.add('green');
+    if (status) status.textContent = `Completed — ${res.hours || 0}h`;
+    if (ciEl) ciEl.textContent = formatTime(res.checkIn);
+    if (coEl) coEl.textContent = formatTime(res.checkOut);
+    if (ciBtn) { ciBtn.disabled = true; }
+    if (coBtn) { coBtn.disabled = true; }
+    if (attCI) attCI.disabled = true;
+    if (attCO) attCO.disabled = true;
+  } else {
+    dot && dot.classList.remove('green');
+    if (status) status.textContent = 'Not checked in';
+  }
+}
+
+function startAttendanceRefresh() {
+  setInterval(() => callServer('getTodayAttendanceStatus', { loginId: App.user ? String(App.user.loginId) : '' }, updateAttendanceUI), 60000);
+  // Also refresh dashboard stats every 2 minutes
+  setInterval(() => { if (App.currentPage === 'dashboard') loadDashboard(); }, 120000);
+}
+
+function renderWeeklyChart(data) {
+  const ctx = document.getElementById('weeklyChart');
+  if (!ctx || !data) return;
+  if (App.weeklyChart) App.weeklyChart.destroy();
+  const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#333';
+  App.weeklyChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: data.map(d => d.day),
+      datasets: [
+        { label: 'Present', data: data.map(d => d.present), backgroundColor: 'rgba(16,185,129,0.8)', borderRadius: 6 },
+        { label: 'Late', data: data.map(d => d.late), backgroundColor: 'rgba(245,158,11,0.8)', borderRadius: 6 },
+        { label: 'Absent', data: data.map(d => d.absent), backgroundColor: 'rgba(239,68,68,0.8)', borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { position: 'top', labels: { font: { size: 11 }, color: textColor } } },
+      scales: { x: { grid: { display: false }, ticks: { color: textColor } }, y: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: textColor } } }
+    }
+  });
+}
+
+function renderRecentAttendance(records) {
+  const wrap = document.getElementById('recentAttendance');
+  if (!wrap) return;
+  wrap.innerHTML = records.length ? records.map(r => `
+    <div class="att-item ${r.status?.toLowerCase()}">
+      <div><div class="att-date">${formatDate(r.date)}</div><div class="att-times">${formatTime(r.checkIn)} → ${r.checkOut ? formatTime(r.checkOut) : '--'}</div></div>
+      <div style="text-align:right"><div style="font-weight:700;font-size:.9rem">${r.hours || '--'}h</div><div class="att-status status-${r.status?.toLowerCase()}">${r.status}</div></div>
+    </div>`).join('') : '<div class="empty-state"><i class="fa fa-clock"></i><p>No recent attendance</p></div>';
+}
+
+// ── ATTENDANCE PAGE ───────────────────────────────────────────
+function loadAttendancePage() {
+  getGPSLocation();
+  loadAttendance();
+}
+
+function loadAttendance() {
+  const month = document.getElementById('attMonth')?.value || '';
+  const year = document.getElementById('attYear')?.value || new Date().getFullYear();
+  callServer('getMyAttendance', { loginId: App.user ? String(App.user.loginId) : '', month: month ? parseInt(month) : 0, year: parseInt(year) }, (res) => {
+    if (!res?.success) return;
+    const tbody = document.getElementById('attendanceTbody');
+    if (!tbody) return;
+    // Client-side filter as backup
+    let records = res.records;
+    if (month) {
+      records = records.filter(r => {
+        const d = new Date(r.date);
+        return !isNaN(d) && (d.getMonth() + 1) === parseInt(month) && d.getFullYear() === parseInt(year);
+      });
+    }
+    tbody.innerHTML = records.length ? records.map(r => `
+      <tr>
+        <td>${formatDate(r.date)}</td>
+        <td>${formatTime(r.checkIn)}</td>
+        <td>${r.checkOut ? formatTime(r.checkOut) : '--'}</td>
+        <td>${r.hours || '--'}h</td>
+        <td><span class="att-status status-${(r.status||'').toLowerCase()}">${r.status}</span></td>
+      </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text3)">No attendance records found</td></tr>';
+  });
+}
+
+function getGPSLocation() {
+  const titleEl = document.getElementById('locationTitle');
+  const coordsEl = document.getElementById('locationCoords');
+  const statusEl = document.getElementById('locationStatus');
+  if (statusEl) statusEl.innerHTML = '<div class="loc-spinner"></div>';
+  if (!navigator.geolocation) {
+    if (titleEl) titleEl.textContent = 'GPS not supported';
+    if (statusEl) statusEl.innerHTML = '<i class="fa fa-times-circle loc-err"></i>';
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos => {
+    App.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    if (titleEl) titleEl.textContent = 'Location Verified ✓';
+    if (coordsEl) coordsEl.textContent = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+    if (statusEl) statusEl.innerHTML = '<i class="fa fa-check-circle loc-ok"></i>';
+  }, () => {
+    if (titleEl) titleEl.textContent = 'Location unavailable';
+    if (statusEl) statusEl.innerHTML = '<i class="fa fa-times-circle loc-err"></i>';
+  });
+}
+
+async function startCamera() {
+  try {
+    App.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+    const video = document.getElementById('selfieVideo');
+    const captureBtn = document.getElementById('captureBtn');
+    const startBtn = document.querySelector('.btn-selfie:not(.btn-capture)');
+    if (video) { video.srcObject = App.cameraStream; video.style.display = ''; }
+    if (captureBtn) captureBtn.style.display = '';
+    if (startBtn) startBtn.style.display = 'none';
+  } catch { showToast('Camera access denied', 'error'); }
+}
+
+function captureSelfie() {
+  const video = document.getElementById('selfieVideo');
+  const canvas = document.getElementById('selfieCanvas');
+  const preview = document.getElementById('selfiePreview');
+  if (!video || !canvas) return;
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  App.selfieDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+  if (preview) { preview.src = App.selfieDataUrl; preview.style.display = ''; }
+  if (video) video.style.display = 'none';
+  if (App.cameraStream) App.cameraStream.getTracks().forEach(t => t.stop());
+  showToast('Selfie captured!', 'success');
+}
+
+function handleCheckIn() {
+  if (!App.geo) getGPSLocation();
+  showLoading('Recording check-in...');
+  callServer('checkIn', { loginId: App.user ? String(App.user.loginId) : '', lat: App.geo ? App.geo.lat : null, lng: App.geo ? App.geo.lng : null, location: 'GPS Verified', selfieUrl: App.selfieDataUrl || '' }, (res) => {
+    hideLoading();
+    if (res?.success) {
+      showToast(res.message, 'success');
+      updateAttendanceUI({ success: true, checkedIn: true, checkedOut: false, checkIn: res.time, status: res.status });
+    } else { showToast(res?.message || 'Check-in failed', 'error'); }
+  });
+}
+
+function handleCheckOut() {
+  showLoading('Recording check-out...');
+  callServer('checkOut', { loginId: App.user ? String(App.user.loginId) : '', lat: App.geo ? App.geo.lat : null, lng: App.geo ? App.geo.lng : null }, (res) => {
+    hideLoading();
+    if (res?.success) { showToast(res.message, 'success'); loadDashboard(); }
+    else showToast(res?.message || 'Check-out failed', 'error');
+  });
+}
+
+// ── LEAVE ─────────────────────────────────────────────────────
+function loadLeaves() {
+  const loginId = App.user ? String(App.user.loginId) : '';
+  if (!loginId) { showToast('Login karein pehle', 'error'); return; }
+
+  // Set min date for date pickers
+  const today = new Date().toISOString().split('T')[0];
+  const ls = document.getElementById('leaveStart');
+  const le = document.getElementById('leaveEnd');
+  if (ls) ls.min = today;
+  if (le) le.min = today;
+
+  const list = document.getElementById('leaveList');
+  if (list) list.innerHTML = '<div class="empty-state"><i class="fa fa-spinner fa-spin"></i><p>Loading...</p></div>';
+
+  callServer('getMyLeaves', { loginId: loginId }, (res) => {
+    if (!list) return;
+    // Show leaves even if success flag is missing/false, as long as leaves array exists
+    const leaves = res?.leaves || [];
+    if (!leaves.length) {
+      list.innerHTML = '<div class="empty-state"><i class="fa fa-calendar-times"></i><p>Koi leave request nahi mili</p></div>';
+      return;
+    }
+    list.innerHTML = leaves.map(l => `
+      <div class="leave-item">
+        <div class="leave-item-header">
+          <span class="leave-type">${l.leaveType || l.type || 'Leave'}</span>
+          <span class="att-status status-${(l.status||'pending').toLowerCase()}">${l.status || 'Pending'}</span>
+        </div>
+        <div class="leave-dates"><i class="fa fa-calendar"></i> ${formatDate(l.startDate)} → ${formatDate(l.endDate)} <strong>(${l.days} day${l.days > 1 ? 's' : ''})</strong></div>
+        <div class="leave-reason">${l.reason || ''}</div>
+        ${l.approvedBy ? `<div class="leave-dates mt-2"><i class="fa fa-user-check"></i> ${l.status} by ${l.approvedBy}</div>` : ''}
+      </div>`).join('');
+  });
+}
+
+function submitLeave() {
+  const loginId = App.user ? String(App.user.loginId) : '';
+  if (!loginId) { showToast('Login karein pehle', 'error'); return; }
+
+  const type   = document.getElementById('leaveType')?.value;
+  const start  = document.getElementById('leaveStart')?.value;
+  const end    = document.getElementById('leaveEnd')?.value;
+  const reason = document.getElementById('leaveReason')?.value?.trim();
+
+  if (!start)  { showToast('Start Date select karein', 'error'); return; }
+  if (!end)    { showToast('End Date select karein', 'error'); return; }
+  if (!reason) { showToast('Reason likhen', 'error'); return; }
+  if (new Date(end) < new Date(start)) { showToast('End date start date se pehle nahi ho sakti', 'error'); return; }
+
+  showLoading('Leave submit ho rahi hai...');
+  callServer('submitLeave', {
+    loginId:   loginId,
+    leaveType: type,
+    startDate: start,
+    endDate:   end,
+    reason:    reason
+  }, (res) => {
+    hideLoading();
+    if (res && res.success) {
+      showToast('✅ Leave request submit ho gayi!', 'success');
+      // Clear form
+      if (document.getElementById('leaveReason')) document.getElementById('leaveReason').value = '';
+      if (document.getElementById('leaveStart'))  document.getElementById('leaveStart').value  = '';
+      if (document.getElementById('leaveEnd'))    document.getElementById('leaveEnd').value    = '';
+      // Reload list after short delay
+      setTimeout(loadLeaves, 800);
+    } else {
+      showToast('❌ ' + (res?.message || 'Submit nahi hua, dobara try karein'), 'error');
+    }
+  }, (err) => {
+    hideLoading();
+    showToast('❌ Server error: ' + (err?.message || 'Unknown'), 'error');
+  });
+}
+
+// ── PROFILE ───────────────────────────────────────────────────
+function loadProfile() {
+  const u = App.user;
+  if (!u) return;
+  const initials = (u.name || u.loginId || '').substring(0, 2).toUpperCase();
+  const avatarEl = document.getElementById('profileAvatarBig');
+  if (avatarEl) avatarEl.textContent = initials;
+  setText('profileName', u.name || u.loginId);
+  setText('profileEmail', u.email || '—');
+  const loginIdEl = document.getElementById('profileLoginId');
+  if (loginIdEl) { loginIdEl.textContent = `Login ID: ${u.loginId}`; loginIdEl.style.cssText = 'font-size:.75rem;color:rgba(255,255,255,0.7);margin-top:2px'; }
+  const roleEl = document.getElementById('profileRoleBadge');
+  if (roleEl) { roleEl.textContent = u.role; roleEl.className = `badge-role badge-${u.role.toLowerCase().replace(' ','-')}`; }
+  setValue('editName', u.name);
+  setValue('editPhone', u.phone);
+  setValue('editDept', u.department || 'General');
+  callServer('getMyAttendance', { loginId: App.user ? String(App.user.loginId) : '' }, (res) => {
+    if (!res?.success) return;
+    const present = res.records.filter(r => r.status === 'Present' || r.status === 'Late').length;
+    let totalH = 0;
+    res.records.forEach(r => totalH += parseFloat(r.hours) || 0);
+    setText('pstatPresent', present);
+    setText('pstatHours', totalH.toFixed(0) + 'h');
+  });
+  callServer('getMyLeaves', { loginId: App.user ? String(App.user.loginId) : '' }, (res) => {
+    if (!res?.success) return;
+    setText('pstatLeaves', res.leaves.filter(l => l.status === 'Approved').length);
+  });
+}
+
+function updateProfile() {
+  const name = document.getElementById('editName')?.value;
+  const phone = document.getElementById('editPhone')?.value;
+  const dept = document.getElementById('editDept')?.value;
+  showLoading('Updating profile...');
+  callServer('updateProfile', { loginId: App.user ? String(App.user.loginId) : '', name: name, phone: phone, department: dept }, (res) => {
+    hideLoading();
+    if (res?.success) {
+      showToast(res.message, 'success');
+      if (App.user) { App.user.name = name; App.user.phone = phone; App.user.department = dept; }
+      setupUser();
+    } else showToast('Update failed', 'error');
+  });
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────
+function loadNotifications() {
+  if (!hasPermission('notifications')) return;
+  callServer('getNotifications', { loginId: App.user ? String(App.user.loginId) : '', role: App.user ? App.user.role : '' }, (res) => {
+    if (!res?.success) return;
+    const notes = res.notifications;
+    const unread = notes.filter(n => !n.read).length;
+    const countEl = document.getElementById('notifCount');
+    const dot = document.getElementById('notifDot');
+    if (countEl) { countEl.textContent = unread || ''; countEl.style.display = unread ? '' : 'none'; }
+    if (dot) dot.style.display = unread ? '' : 'none';
+    const list = document.getElementById('notificationsList');
+    if (!list) return;
+    if (!notes.length) { list.innerHTML = '<div class="empty-state"><i class="fa fa-bell-slash"></i><p>No notifications</p></div>'; return; }
+    list.innerHTML = notes.map(n => `
+      <div class="notif-item ${n.read ? '' : 'unread'} notif-type-${n.type}" onclick="markRead('${n.id}', this)">
+        <div class="notif-title">${n.title}</div>
+        <div class="notif-msg">${n.message}</div>
+        <div class="notif-time">${formatRelativeTime(n.time)}</div>
+      </div>`).join('');
+  });
+}
+
+function markRead(id, el) {
+  if (el) el.classList.remove('unread');
+  callServer('markNotificationRead', id, () => loadNotifications());
+}
+
+// ── ADMIN: EMPLOYEES ──────────────────────────────────────────
+function loadEmployees() {
+  callServer('getAllEmployees', {}, (res) => {
+    if (!res?.success) return;
+    App.employees = res.employees;
+    renderEmployees(res.employees);
+  });
+}
+
+function renderEmployees(list) {
+  const tbody = document.getElementById('employeesTbody');
+  if (!tbody) return;
+  const canEdit = hasPermission('editEmployees') || App.user?.role === 'Admin';
+  tbody.innerHTML = list.length ? list.map(e => `
+    <tr>
+      <td><code style="font-size:.75rem;color:var(--primary)">${e.id}</code></td>
+      <td><strong>${e.name}</strong></td>
+      <td><span style="font-size:.75rem;background:var(--bg2);padding:2px 8px;border-radius:6px">${e.loginId}</span></td>
+      <td>${e.department}</td>
+      <td>${canEdit ? `<select class="filter-select" onchange="changeRole('${e.loginId}',this.value)">${['Employee','Manager','Admin'].map(r=>`<option ${r===e.role?'selected':''}>${r}</option>`).join('')}</select>` : `<span class="badge-role badge-${e.role.toLowerCase()}">${e.role}</span>`}</td>
+      <td><span class="att-status status-${e.status?.toLowerCase()}">${e.status}</span></td>
+      <td style="display:flex;gap:4px">
+        ${canEdit ? `<button class="btn-approve" title="View"><i class="fa fa-eye"></i></button>` : ''}
+        ${App.user?.role === 'Admin' ? `<button class="btn-danger-sm" title="Delete" onclick="confirmDeleteUser('${e.loginId}')"><i class="fa fa-trash"></i></button>` : ''}
+      </td>
+    </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text3)">No employees found</td></tr>';
+}
+
+function filterEmployees(q) {
+  const filtered = App.employees.filter(e =>
+    e.name.toLowerCase().includes(q.toLowerCase()) ||
+    (e.loginId && e.loginId.toLowerCase().includes(q.toLowerCase())) ||
+    e.department.toLowerCase().includes(q.toLowerCase())
+  );
+  renderEmployees(filtered);
+}
+
+function changeRole(loginId, role) {
+  callServer('changeRole', { loginId, role }, (res) => {
+    if (res?.success) showToast('Role updated successfully', 'success');
+    else showToast('Failed to update role', 'error');
+  });
+}
+
+function confirmDeleteUser(loginId) {
+  openConfirm('Delete User', `"${loginId}" ko delete karna chahte hain? Yeh action undo nahi ho sakti.`, () => {
+    callServer('deleteUser', { loginId }, (res) => {
+      if (res?.success) { showToast('User deleted', 'success'); loadEmployees(); }
+      else showToast('Delete failed', 'error');
+    });
+  });
+}
+
+// ── ADMIN: LEAVE MANAGE ───────────────────────────────────────
+function loadLeaveManage() {
+  callServer('getAllLeaves', {}, (res) => {
+    if (!res?.success) return;
+    App.allLeaves = res.leaves;
+    const tbody = document.getElementById('leaveManageTbody');
+    if (!tbody) return;
+    tbody.innerHTML = res.leaves.length ? res.leaves.map(l => `
+      <tr>
+        <td>${l.name || l.email}</td>
+        <td>${l.leaveType || l.type || '—'}</td>
+        <td>${formatDate(l.startDate)}</td>
+        <td>${formatDate(l.endDate)}</td>
+        <td>${l.days}</td>
+        <td><span class="att-status status-${(l.status||'').toLowerCase()}">${l.status}</span></td>
+        <td>${l.status === 'Pending' ? `
+          <button class="btn-approve" onclick="manageLeave('${l.id}','approve')"><i class="fa fa-check"></i></button>
+          <button class="btn-reject" onclick="manageLeave('${l.id}','reject')">✕</button>` : '—'}</td>
+      </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text3)">No leave requests</td></tr>';
+  });
+}
+
+function manageLeave(id, action) {
+  showLoading(action === 'approve' ? 'Approving...' : 'Rejecting...');
+  callServer('manageLeave', { leaveId: id, action }, (res) => {
+    hideLoading();
+    if (res?.success) { showToast(res.message, 'success'); loadLeaveManage(); loadDashboard(); }
+    else showToast(res?.message || 'Action failed', 'error');
+  });
+}
+
+// ── REPORTS ───────────────────────────────────────────────────
+function loadReport() {
+  const month = document.getElementById('reportMonth')?.value || new Date().getMonth() + 1;
+  const year = document.getElementById('reportYear')?.value || 2026;
+  showLoading('Generating report...');
+  callServer('getAttendanceReport', { month, year }, (res) => {
+    hideLoading();
+    if (!res?.success) return;
+    const tbody = document.getElementById('reportTbody');
+    if (tbody) tbody.innerHTML = res.report.length ? res.report.map(r => `<tr><td><strong>${r.name}</strong></td><td>${r.department}</td><td>${r.present}</td><td>${r.late}</td><td>${r.totalHours}h</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text3)">No data</td></tr>';
+    renderReportChart(res.report);
+  });
+}
+
+function renderReportChart(data) {
+  const ctx = document.getElementById('reportChart');
+  if (!ctx) return;
+  if (App.reportChart) App.reportChart.destroy();
+  App.reportChart = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: data.map(r => r.name.split(' ')[0]), datasets: [{ label: 'Present Days', data: data.map(r => r.present), backgroundColor: 'rgba(26,86,219,0.8)', borderRadius: 6 }, { label: 'Late Days', data: data.map(r => r.late), backgroundColor: 'rgba(245,158,11,0.8)', borderRadius: 6 }] },
+    options: { responsive: true, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(0,0,0,0.05)' } } } }
+  });
+}
+
+function exportExcel() {
+  if (!hasPermission('exportData') && App.user?.role !== 'Admin') { showToast('Export permission nahi hai', 'error'); return; }
+  const month = document.getElementById('reportMonth')?.value || new Date().getMonth() + 1;
+  const year = document.getElementById('reportYear')?.value || 2026;
+  callServer('getAttendanceReport', { month, year }, (res) => {
+    if (!res?.success) return;
+    let csv = 'Employee,Department,Present,Late,Total Hours\n';
+    res.report.forEach(r => csv += `${r.name},${r.department},${r.present},${r.late},${r.totalHours}\n`);
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `ZPRO_Report_${month}_${year}.csv`; a.click();
+    showToast('Report downloaded!', 'success');
+  });
+}
+
+function exportPDF() { showToast('PDF export requires server-side generation. CSV use karein.', 'info'); }
+
+// ── SETTINGS ──────────────────────────────────────────────────
+function loadSettings() {
+  callServer('getSettings', {}, (res) => {
+    if (!res) return;
+    setValue('setOfficeName', res.officeName);
+    setValue('setCheckInTime', (res.checkInTime || '09:00:00').substring(0, 5));
+    setValue('setLat', res.officeLat);
+    setValue('setLng', res.officeLng);
+    setValue('setRadius', res.officeRadius);
+  });
+}
+
+function saveSettings() {
+  showLoading('Saving settings...');
+  callServer('updateSettings', { officeName: getValue('setOfficeName'), checkInTime: getValue('setCheckInTime') + ':00', officeLat: getValue('setLat'), officeLng: getValue('setLng'), officeRadius: getValue('setRadius') }, (res) => {
+    hideLoading();
+    if (res?.success) showToast('Settings saved!', 'success');
+    else showToast('Failed to save settings', 'error');
+  });
+}
+
+// ── LOGS ──────────────────────────────────────────────────────
+function loadLogs() {
+  callServer('getLogs', {}, (res) => {
+    if (!res?.success) return;
+    const tbody = document.getElementById('logsTbody');
+    if (!tbody) return;
+    tbody.innerHTML = res.logs.length ? res.logs.map(l => `<tr><td style="white-space:nowrap">${formatRelativeTime(l.time)}</td><td>${l.email}</td><td><code>${l.action}</code></td><td>${l.details}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text3)">No logs</td></tr>';
+  });
+}
+
+// ── USER MANAGEMENT ───────────────────────────────────────────
+function loadUserManagement() {
+  callServer('getAllEmployees', {}, (res) => {
+    if (!res?.success) return;
+    const wrap = document.getElementById('userManagementList');
+    if (!wrap) return;
+    if (!res.employees.length) { wrap.innerHTML = '<div class="empty-state"><i class="fa fa-users"></i><p>No users found</p></div>'; return; }
+    wrap.innerHTML = res.employees.map(e => `
+      <div class="user-card">
+        <div class="user-card-avatar">${(e.name || e.loginId || '').substring(0,2).toUpperCase()}</div>
+        <div class="user-card-info">
+          <div class="user-card-name">${e.name}</div>
+          <div class="user-card-sub"><i class="fa fa-id-badge"></i> ${e.loginId} &nbsp;|&nbsp; <span class="badge-role badge-${e.role?.toLowerCase()}">${e.role}</span> &nbsp;|&nbsp; ${e.department}</div>
+          <div class="user-card-sub"><span class="att-status status-${e.status?.toLowerCase()}" style="padding:1px 8px">${e.status}</span></div>
+        </div>
+        <div class="user-card-actions">
+          <button class="btn-approve" onclick="showToast('Edit user feature - connect to Code.gs','info')" title="Edit"><i class="fa fa-edit"></i></button>
+          <button class="btn-danger-sm" onclick="confirmDeleteUser('${e.loginId}')" title="Delete"><i class="fa fa-trash"></i></button>
+        </div>
+      </div>`).join('');
+  });
+}
+
+function generateEmpId() {
+  return 'EMP' + String(Math.floor(Math.random() * 900) + 100).padStart(3, '0') + Date.now().toString().slice(-3);
+}
+
+function openCreateUserModal() {
+  document.getElementById('cuEmpId').value = generateEmpId();
+  document.getElementById('cuName').value = '';
+  document.getElementById('cuLoginId').value = '';
+  document.getElementById('cuPassword').value = '';
+  document.getElementById('cuEmail').value = '';
+  document.getElementById('cuRole').value = 'Employee';
+  document.getElementById('cuDept').value = 'IT';
+  document.getElementById('cuStatus').value = 'Active';
+  document.getElementById('createUserModal').style.display = '';
+}
+
+function createUser() {
+  const empId = document.getElementById('cuEmpId').value;
+  const name = document.getElementById('cuName').value.trim();
+  const loginId = document.getElementById('cuLoginId').value.trim();
+  const password = document.getElementById('cuPassword').value;
+  const email = document.getElementById('cuEmail').value.trim();
+  const role = document.getElementById('cuRole').value;
+  const dept = document.getElementById('cuDept').value;
+  const status = document.getElementById('cuStatus').value;
+  if (!name || !loginId || !password) { showToast('Name, Login ID aur Password required hain', 'error'); return; }
+  if (password.length < 6) { showToast('Password kam se kam 6 characters hona chahiye', 'error'); return; }
+  showLoading('Creating user...');
+  callServer('createUser', { id: empId, name, loginId, password, email, role, department: dept, status, permissions: role === 'Employee' ? '[]' : JSON.stringify([]), createdAt: new Date().toISOString() }, (res) => {
+    hideLoading();
+    if (res?.success) {
+      showToast(`User "${name}" (${loginId}) created successfully!`, 'success');
+      document.getElementById('createUserModal').style.display = 'none';
+      loadUserManagement();
+    } else showToast(res?.message || 'Failed to create user', 'error');
+  });
+}
+
+// ── ROLE ACCESS CONTROL ───────────────────────────────────────
+function loadRoleControl() {
+  callServer('getManagers', {}, (res) => {
+    if (!res?.success) return;
+    const wrap = document.getElementById('racManagerList');
+    if (!wrap) return;
+    if (!res.managers?.length) { wrap.innerHTML = '<div class="empty-state"><i class="fa fa-users-gear"></i><p>Koi Manager nahi mila. Pehle Manager role assign karein.</p></div>'; return; }
+    wrap.innerHTML = res.managers.map(mgr => {
+      let mgrPerms = [];
+      try { mgrPerms = typeof mgr.permissions === 'string' ? JSON.parse(mgr.permissions || '[]') : (mgr.permissions || []); } catch {}
+      const managerPerms = ['employees','leaveManage','reports','settings','exportData','editEmployees','notifications','dashboard','attendance'];
+      const permCheckboxes = managerPerms.map(p => {
+        const def = PERMISSIONS[p] || { label: p, icon: 'fa-circle' };
+        const checked = mgrPerms.includes(p) ? 'checked' : '';
+        return `<div class="perm-toggle">
+          <span class="perm-label"><i class="fa ${def.icon}" style="color:var(--primary);margin-right:6px"></i>${def.label}</span>
+          <label class="toggle-switch"><input type="checkbox" id="perm_${mgr.loginId}_${p}" ${checked}><span class="toggle-slider"></span></label>
+        </div>`;
+      }).join('');
+      return `<div class="rac-card">
+        <div class="rac-header">
+          <div class="rac-user-info">
+            <div class="rac-avatar">${(mgr.name || '').substring(0,2).toUpperCase()}</div>
+            <div><div class="rac-name">${mgr.name}</div><div class="rac-role"><i class="fa fa-user-tie"></i> Manager · ${mgr.department} · <code>${mgr.loginId}</code></div></div>
+          </div>
+          <button class="save-perm-btn" onclick="saveManagerPermissions('${mgr.loginId}', ${JSON.stringify(managerPerms)})"><i class="fa fa-save"></i> Save</button>
+        </div>
+        <div class="permission-grid">${permCheckboxes}</div>
+      </div>`;
+    }).join('');
+  });
+}
+
+function saveManagerPermissions(loginId, permKeys) {
+  const selectedPerms = permKeys.filter(p => {
+    const cb = document.getElementById(`perm_${loginId}_${p}`);
+    return cb && cb.checked;
+  });
+  showLoading('Saving permissions...');
+  callServer('updateUserPermissions', { loginId, permissions: JSON.stringify(selectedPerms) }, (res) => {
+    hideLoading();
+    if (res?.success) showToast(`${loginId} ki permissions update ho gayi!`, 'success');
+    else showToast('Failed to update permissions', 'error');
+  });
+}
+
+// ── QR ────────────────────────────────────────────────────────
+function openQRModal() { document.getElementById('qrModal').style.display = ''; }
+function closeQRModal() { document.getElementById('qrModal').style.display = 'none'; }
+
+function switchQRTab(tab, btn) {
+  document.querySelectorAll('.qr-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('qrScanTab').style.display = tab === 'scan' ? '' : 'none';
+  document.getElementById('qrGenerateTab').style.display = tab === 'generate' ? '' : 'none';
+}
+
+function generateQR() {
+  callServer('generateQRToken', { loginId: App.user ? String(App.user.loginId) : '' }, (res) => {
+    if (!res?.success) return;
+    const display = document.getElementById('qrCodeDisplay');
+    if (!display) return;
+    display.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(display, { text: res.token, width: 200, height: 200, colorDark: '#1a56db', colorLight: '#ffffff' });
+    } else {
+      display.innerHTML = `<div style="padding:20px;text-align:center"><p style="font-size:.8rem;word-break:break-all;color:var(--text3)">${res.token}</p><p style="font-size:.75rem;color:var(--text3)">Expires in ${res.expiresIn}s</p></div>`;
+    }
+    showToast(`QR Code generated — expires in ${res.expiresIn}s`, 'success');
+  });
+}
+
+function startQRScan() { showToast('QR scanning requires device camera. Native QR app use karein.', 'info'); }
+
+// ── AUTH ──────────────────────────────────────────────────────
+function handleLogout() {
+  openConfirm('Logout', 'Are you sure you want to logout?', () => {
+    document.getElementById('main-app').style.display = 'none';
+    document.getElementById('login-page').style.display = '';
+    App.user = null;
+    App.userPermissions = [];
+    document.getElementById('loginIdInput').value = '';
+    document.getElementById('loginPassInput').value = '';
+    showToast('Logged out successfully', 'success');
+  });
+}
+
+// ── UI HELPERS ────────────────────────────────────────────────
+function showToast(msg, type = 'info') {
+  const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle', warning: 'fa-exclamation-triangle' };
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<i class="fa ${icons[type] || icons.info} toast-icon"></i><span class="toast-msg">${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.classList.add('toast-out'); setTimeout(() => toast.remove(), 300); }, 3500);
+}
+
+function showLoading(text = 'Loading...') {
+  const el = document.getElementById('loadingOverlay');
+  const t = document.getElementById('loadingText');
+  if (el) el.style.display = '';
+  if (t) t.textContent = text;
+}
+
+function hideLoading() {
+  const el = document.getElementById('loadingOverlay');
+  if (el) el.style.display = 'none';
+}
+
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+function toggleDarkMode() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  const icon = document.getElementById('darkIcon');
+  if (icon) icon.className = isDark ? 'fa fa-moon' : 'fa fa-sun';
+  localStorage.setItem('zpro-theme', html.dataset.theme);
+}
+
+function openConfirm(title, msg, cb) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmModal').style.display = '';
+  App.confirmCallback = cb;
+}
+
+function confirmAction() { if (App.confirmCallback) App.confirmCallback(); closeConfirm(); }
+function closeConfirm() { document.getElementById('confirmModal').style.display = 'none'; App.confirmCallback = null; }
+
+function startClock() {
+  const update = () => { const el = document.getElementById('headerClock'); if (el) el.textContent = new Date().toTimeString().split(' ')[0]; };
+  update(); setInterval(update, 1000);
+}
+
+function createParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    const size = Math.random() * 8 + 2;
+    p.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:50%;background:rgba(255,255,255,${Math.random()*.3+.1});left:${Math.random()*100}%;top:${Math.random()*100}%;animation:float${i%3} ${Math.random()*4+3}s ease-in-out infinite ${Math.random()*-5}s`;
+    container.appendChild(p);
+  }
+  const style = document.createElement('style');
+  style.textContent = `@keyframes float0{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-15px)}}@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-10px,-25px)}}`;
+  document.head.appendChild(style);
+}
+
+// ── UTILITIES ─────────────────────────────────────────────────
+function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+function setValue(id, val) { const el = document.getElementById(id); if (el) el.value = val || ''; }
+function getValue(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+function formatDate(str) { if (!str) return '--'; const d = new Date(str); return isNaN(d) ? str : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function formatTime(t) { if (!t) return '--'; if (t.includes('T')) return new Date(t).toTimeString().split(' ')[0]; return t.substring(0, 5); }
+function formatRelativeTime(str) {
+  if (!str) return '';
+  const diff = (Date.now() - new Date(str)) / 1000;
+  if (diff < 60) return 'just now';
+  if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+  return Math.floor(diff/86400) + 'd ago';
+}
+
+// ── PWA ───────────────────────────────────────────────────────
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  setTimeout(() => { if (deferredPrompt) showToast('Install ZPRO as an app! (Add to Home Screen)', 'info'); }, 5000);
+});
+</script>
+</body>
+</html>
